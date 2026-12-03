@@ -1,6 +1,6 @@
 # Progress reports — índice por etapa
 
-**Sínteses:** [Checkpoint 1](PROGRESS_CHECKPOINT_1.md) · [Checkpoint 2 — relatórios 60–79](PROGRESS_CHECKPOINT_2.md) · [Checkpoint 3 — relatórios 80–124](PROGRESS_CHECKPOINT_3.md).
+**Sínteses:** [Checkpoint 1](PROGRESS_CHECKPOINT_1.md) · [Checkpoint 2 — relatórios 60–79](PROGRESS_CHECKPOINT_2.md) · [Checkpoint 3 — relatórios 80–124](PROGRESS_CHECKPOINT_3.md) · [Checkpoint 4 — relatórios 125–150](PROGRESS_CHECKPOINT_4.md).
 
 Os relatórios 1–89 não foram alterados. A consolidação inicial reuniu os 32 registros históricos de 90–121 em **13 documentos**; novas etapas foram acrescentadas depois. A numeração atual segue em sequência a partir do 90. Os números dos registros históricos e suas âncoras foram preservados.
 
@@ -41,6 +41,32 @@ Os relatórios 1–89 não foram alterados. A consolidação inicial reuniu os 3
 | [122 — Confirmação do roteamento](122-FEBUS_ROUTING_CONFIRMATION_PREFLIGHT.md) | — | Política e instalações conferidas e congeladas; aguarda novas sessões documentadas. |
 | [123 — Roteamento em DAS externo](123-EXTERNAL_DAS_ROUTING_EGS.md) | — | Quatro gravações EGS/Terra15: a política ficou no marginal; ganho da diversidade de ajuste inferior a 0,28%. |
 | [124 — Roteamento Utah FORGE](124-EXTERNAL_DAS_ROUTING_FORGE.md) | — | Economia seletiva repetida em três das quatro combinações poço/precisão; totais 4,36% e 15,83%. |
+| [125 — VQ densa versus DASPack](125-FEBUS_RATE_DISTORTION_BENCHMARK_PLAN.md) | — | Comparação nos 136 recortes do 111: sem interseção a taxa ou fidelidade macro equivalentes; custo de instalação muda a ordem dos tamanhos. Triagem de codecs externos. |
+| [126 — ORCAS com cobertura integral](126-FEBUS_ORCAS_FULL_COVERAGE_BENCHMARK.md) | — | VQ mantém a vantagem próximo de 0,70 bpc; ORC1 iguala a ordem de erro macro a ~2,04 bpc, piora monomodo e paga instalação menor. |
+| [127 — F0 e decisão de aplicação](127-FEBUS_F0_APPLICATION_DECISION.md) | — | SSE agregado concentrado em multicore; contraste pareado por faixa de canal. Decisão operacional ainda requer tarefa e tolerâncias. |
+| [128 — Diagnóstico de coeficientes do ORCAS](128-FEBUS_ORCAS_COEFFICIENT_ATTRIBUTION.md) | — | No ajuste, coeficientes exatos no mesmo top-k pouco reduzem a lacuna próxima à taxa VQ. Sem retunagem de quantizador ou leitura dos checks. |
+| [129 — Instalação reversível da VQ e do ORC1](129-FEBUS_VQ_ORCAS_INSTALLATION_ENVELOPE.md) | — | Menos 9,37%/7,16% na instalação, com 270 arquivos restaurados byte a byte; ordem de implantação inalterada. |
+| [130 — ORCAS e DASPack no Utah FORGE](130-EXTERNAL_FORGE_ORCAS_DASPACK_TRANSFER.md) | — | Dominância de transporte do ORCAS sobre pontos grosseiros; instalação por evento favorece DASPack. Sem dados FEBUS novos. |
+| [131 — ORCAS e DASPack no EGS/Terra15](131-EXTERNAL_EGS_ORCAS_DASPACK_REPLICATION.md) | — | Vantagem do FORGE não se repetiu no produto velocidade, com os mesmos pontos. |
+| [132 — Diagnóstico de DC no EGS](132-EXTERNAL_EGS_DC_DIAGNOSTIC.md) | — | Transmitir a média baixou NRMSE*, bytes e P90 contra DASPack no ajuste, não confirmado. |
+| [133 — Admissão para confirmar o ORCAS centrado](133-EXTERNAL_EGS_CENTERED_ORCAS_CONFIRMATION.md) | — | Um candidato compatível de três; abaixo do mínimo, sem abrir amplitudes. |
+| [134 — ORCAS centrado em outros inícios EGS](134-EXTERNAL_EGS_CENTERED_ORCAS_CATALOG_TEST.md) | — | Quatro inícios, menos bytes e NRMSE* nos quatro, mas P90 pior no quarto; instalação ainda favorece DASPack. |
+| [135 — ORCAS centrado com limite absoluto](135-EXTERNAL_EGS_ORCAS_ABSOLUTE_ERROR_GUARD.md) | — | Mesmo limite do DASPack verificado, mas o custo das correções elimina a economia de transporte no ajuste. |
+| [136 — Matriz externa SMF com a VQ fold0](136-EXTERNAL_SMF_FROZEN_VQ_CODEC_MATRIX.md) | — | Menor erro da VQ perto de 0,88 bpc; ORCAS e DASPack ganham fidelidade em pontos de mais transporte. Fechamento das etapas executáveis do 125. |
+| [137 — Próximas hipóteses de fidelidade por bit](137-FEBUS_NEXT_RATE_DISTORTION_HYPOTHESES.md) | — | Proposta: medir o espaço para redistribuição de bits no mesmo objeto e diagnosticar uma falha física antes de outro treino. Sem execução. |
+| [138 — Redistribuição de bits em dois tiles](138-FEBUS_TWO_TILE_ALLOCATION.md) | — | No ajuste, VQ/VQ foi ótima em 30/30 arquivos sob teto de transporte; não construir roteador para este horizonte. |
+| [139 — Fidelidade na frequência nominal](139-FEBUS_NOMINAL_TONE_FIDELITY.md) | — | Atenuação consistente em 5/12 arquivos suportados, não generalista; sem treino de perda tonal. |
+| [140 — Limite da correção de DC na VQ](140-FEBUS_DC_ERROR_OPPORTUNITY.md) | — | Offset perfeito e gratuito reduziria o NRMSE* macro em 0,256% no ajuste; sem codec ou treino. |
+| [141 — Detecção de eventos em cabos submarinos](141-SUBSEA_DAS_EVENT_DETECTION_PLAN.md) | — | Triagem de acervos e piloto MedSea no original: 0/1 chamada detectada ao limiar fixo, sem fundo validado para alarmes/dia. VQ não avaliada. |
+| [142 — Alinhamento dos rótulos no OOI](142-OOI_ANNOTATED_CALL_PREFLIGHT.md) | — | Cabo Sul: picks publicados cobrem 10/10 traços anotados e 0/10 com deslocamento temporal. Desenvolvimento, sem taxa de falsos alarmes validada. |
+| [143 — Detector coerente no bruto OOI Sul](143-OOI_COHERENT_RAW_DETECTION.md) | — | Passa-banda e f-k saturaram o detector; âncora recupera exatamente a interface int32/float32 antes de qualquer codec. VQ não avaliada. |
+| [144 — Replay dos picks nos mapas SNR OOI](144-OOI_SNR_PICK_REPLAY.md) | — | 141/141 índices reproduzidos em duas janelas disjuntas do piloto, sem extras; bruto→mapa ainda não validado. |
+| [145 — VQ no waveform nativo do OOI](145-OOI_VQ_NATIVE_WAVEFORM_PREFLIGHT.md) | — | Stream VQ ancorado a 0,63025 bpc em 10 s de desenvolvimento; erro físico medido, sem teste de detecção. |
+| [146 — Piloto bruto→SNR do OOI](146-OOI_RAW_SNR_RECONSTRUCTION_PILOT.md) | — | Concordância alta com os mapas NOAA; LF recuperou 32/43 picks, abaixo da guarda de 75%. Sem avaliação VQ. |
+| [147 — Picks LF sem par no OOI](147-OOI_LF_MISSED_PICK_ATTRIBUTION.md) | — | Deslocar o mapa pronto em menos de 1 s não recupera nenhuma das 11 faltas; oito se concentram no mesmo instante. |
+| [148 — SNR do OOI com abertura completa](148-OOI_FULL_APERTURE_LF_MAP.md) | — | Mais pares LF, porém menos de 75% de associação dos picks locais em ambas as bandas. VQ não avaliada. |
+| [149 — Exposição anotada para detecção submarina](149-SUBSEA_DETECTION_CORPUS_BUDGET.md) | — | Teto nominal de 51 min 40 s por cabo no OOI; insuficiente para medir a guarda de alarmes/dia. |
+| [150 — Eventos injetados em fundo OOI](150-OOI_INJECTED_EVENT_VQ_STRESS.md) | — | Ensaio controlado da VQ com tempos e intensidades conhecidos; não substitui detecção de chamadas naturais. |
 
 ## Rastreabilidade
 

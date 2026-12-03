@@ -31,3 +31,29 @@ class AcquisitionManifestTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate([row, {**row, "source_id": "derivative", "parent_source_id": row["source_id"],
                            "session_id": "other", "is_derived": "true", "partition_role": "reserved"}])
+
+    def test_same_site_session_cannot_cross_devices_and_roles(self):
+        row = self.record()
+        other = {**row, "source_id": "other", "device_id": "second", "source_sha256": "1" * 64}
+        self.assertEqual(validate([row, other])["site_session_keys"], 1)
+        with self.assertRaisesRegex(ValueError, "across devices"):
+            validate([row, {**other, "partition_role": "independent_confirmation"}])
+
+    def test_identical_declared_digest_cannot_cross_roles(self):
+        row = {**self.record(), "source_sha256": "a" * 64}
+        with self.assertRaisesRegex(ValueError, "identical source SHA-256"):
+            validate([row, {**row, "source_id": "renamed", "session_id": "other",
+                            "source_sha256": "A" * 64, "partition_role": "independent_confirmation"}])
+
+    def test_confirmation_derivative_requires_acyclic_declared_lineage(self):
+        row = {**self.record(), "source_id": "a", "is_derived": "true", "parent_source_id": "b",
+               "partition_role": "independent_confirmation"}
+        with self.assertRaisesRegex(ValueError, "requires its parent"):
+            validate([row])
+        with self.assertRaisesRegex(ValueError, "Cycle"):
+            validate([row, {**row, "source_id": "b", "parent_source_id": "a"}])
+        root = {**row, "source_id": "b", "is_derived": "false", "parent_source_id": "",
+                "source_sha256": "1" * 64}
+        self.assertTrue(validate([row, root])["metadata_valid"])
+        with self.assertRaisesRegex(ValueError, "raw source"):
+            validate([row, {**root, "parent_source_id": "a"}])

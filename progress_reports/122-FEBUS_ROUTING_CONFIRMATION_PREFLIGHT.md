@@ -33,3 +33,17 @@ economia. Não promover automaticamente por um agregado favorável.
 
 **Estado:** aguardando novos HDF5 com proveniência. Sem usar validação
 consumida, teste fold0 ou EDAS como substitutos.
+
+### Verificação adicional do manifesto
+
+O [validador de metadados](../tools/validate_acquisition_manifest.py) agora
+rejeita SHA-256 declarado idêntico entre partições, sessões de um mesmo
+local separadas por dispositivo, ciclos de derivação e derivados de
+confirmação sem a cadeia de pais declarada. Registrar o mesmo `session_id`
+para instrumentos simultâneos no mesmo local e incluir os pais dos
+derivados de confirmação. Passaram 26 testes selecionados, incluindo
+controles sintéticos para essas situações. Não houve leitura de sinais,
+admissão de sessões nem alteração do contrato congelado. O teste não
+resolve IDs de sessão inconsistentes, hashes incorretos ou exportações
+distintas do mesmo sinal; a proveniência e os arquivos ainda precisam ser
+verificados na admissão.
